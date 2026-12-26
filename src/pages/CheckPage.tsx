@@ -1,4 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { SignalLine } from "../components/SignalLine";
+import { SCAMS } from "../data/scams";
+import { Fragment, useEffect, useRef, useState } from "react";
 import {
   PhoneCall,
   Camera,
@@ -128,7 +130,23 @@ export function CheckPage({ onRegion }: { onRegion: () => void }) {
       {scanning && <Scan onDone={() => (setScanning(false), navigate("/result"))} />}
       <section className="hero">
         <div className="hero-copy">
-          <h1 className="display">{t("Is it bait?", "कहीं यह चारा तो नहीं?")}</h1>
+          <p className="eyebrow hero-eyebrow">{t("Scam checker · 8 regions · On-device AI", "स्कैम चेकर · 8 क्षेत्र · डिवाइस पर AI")}</p>
+          <h1 className="display">
+            {(() => {
+              const words = t("Is it bait?", "कहीं यह चारा तो नहीं?").split(" ");
+              return words.map((w, i) => (
+                <Fragment key={i}>
+                  <span className="word-mask">
+                    <span className={i === words.length - 1 ? "accent" : ""} style={{ ["--i" as string]: i }}>
+                      {w}
+                    </span>
+                  </span>
+                  {i < words.length - 1 ? " " : ""}
+                </Fragment>
+              ));
+            })()}
+          </h1>
+          <SignalLine animate className="hero-signal" />
           <p className="lede">
             {t(
               "Check a message, e-mail, link, QR code or phone number before you bite. Unbait shows what's fake, why, and exactly what to do.",
@@ -151,6 +169,16 @@ export function CheckPage({ onRegion }: { onRegion: () => void }) {
           <Hero3D compact={typeof window !== "undefined" && innerWidth < 760} />
         </div>
       </section>
+      <div className="ticker" aria-hidden="true">
+        <div className="ticker-track">
+          {[...SCAMS, ...SCAMS].map((sc, i) => (
+            <span key={i}>
+              <b>{sc.type.toUpperCase()}</b>
+              {t(sc.name, sc.nameHi)}
+            </span>
+          ))}
+        </div>
+      </div>
 
       <div className="modes" role="tablist" aria-label={t("What do you want to check?", "क्या जाँचना है?")}>
         {MODES.map((m) => {

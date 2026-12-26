@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import "./index.css";
 import "./themes.css";
 import "./unbait.css";
+import "./aurora.css";
 import App from "./App.tsx";
 
 // Old Chaukas addresses: browsers with a saved offline copy skip the server

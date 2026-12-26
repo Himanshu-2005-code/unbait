@@ -267,7 +267,7 @@ test("extension page offers the download", async ({ page }) => {
   await expect(page.getByRole("link", { name: /Download the extension/ })).toHaveAttribute("href", "/unbait-extension.zip");
 });
 
-for (const theme of ["ink", "night", "print", "festival", "neon"]) {
+for (const theme of ["aurora", "aurora-night", "ink", "night", "print", "festival", "neon"]) {
   test.describe(`accessibility in ${theme}`, () => {
     test.use({ theme, region: "US" });
     test(`no serious accessibility problems (${theme})`, async ({ page }) => {

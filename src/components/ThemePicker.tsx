@@ -3,6 +3,8 @@ import { CheckCircle, X } from "@phosphor-icons/react";
 import { setSettings, useStore, useT, type Theme } from "../state/store";
 
 export const THEMES: Array<{ id: Exclude<Theme, "auto">; en: string; hi: string; descEn: string; descHi: string }> = [
+  { id: "aurora", en: "Aurora", hi: "ऑरोरा", descEn: "Soft light and frosted glass", descHi: "हल्की रोशनी, धुंधला काँच" },
+  { id: "aurora-night", en: "Aurora Night", hi: "ऑरोरा रात", descEn: "The same glass after dark", descHi: "रात में वही काँच" },
   { id: "ink", en: "Ink", hi: "स्याही", descEn: "Rubber stamps on paper", descHi: "कागज़ पर मोहर" },
   { id: "night", en: "Night", hi: "रात", descEn: "The same stamps at night", descHi: "रात का रंग" },
   { id: "print", en: "Print", hi: "अख़बार", descEn: "Newspaper. Clearest to read", descHi: "अख़बार। पढ़ने में सबसे साफ़" },
@@ -35,8 +37,8 @@ export function ThemeGrid() {
         ))}
       </div>
       <label className="auto-row">
-        <input type="checkbox" checked={settings.theme === "auto"} onChange={(e) => setSettings({ theme: e.target.checked ? "auto" : "ink" })} />
-        {t("Match my device (Ink by day, Night after dark)", "डिवाइस के हिसाब से (दिन में स्याही, रात में रात)")}
+        <input type="checkbox" checked={settings.theme === "auto"} onChange={(e) => setSettings({ theme: e.target.checked ? "auto" : "aurora" })} />
+        {t("Match my device (Aurora by day, Aurora Night after dark)", "डिवाइस के हिसाब से (दिन में ऑरोरा, रात में ऑरोरा रात)")}
       </label>
     </>
   );

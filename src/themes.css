@@ -1,4 +1,7 @@
 @import "@fontsource-variable/baloo-2";
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/600.css";
 @import "@fontsource/martel/400.css";
 @import "@fontsource/martel/700.css";
 @import "@fontsource/martel/900.css";
@@ -16,7 +19,87 @@
   color: var(--ink);
 }
 
-/* 1. Ink: inked rubber stamps on an office form (default) */
+/* 0. Aurora (default): soft lavender light, frosted glass, one violet-to-cyan signal */
+[data-theme="aurora"] {
+  --paper: #fafaff;
+  --sheet: rgba(255, 255, 255, 0.72);
+  --sheet-solid: #ffffff;
+  --ink: #22203a;
+  --ink-2: #5d5874;
+  --rule: rgba(113, 93, 169, 0.18);
+  --violet: #6045d9;
+  --violet-ink: #ffffff;
+  --violet-wash: #eee8ff;
+  --red: #b12c55;
+  --red-wash: #ffe6ee;
+  --marigold: #8c5400;
+  --marigold-wash: #fff2d8;
+  --green: #067052;
+  --green-wash: #dcf7ed;
+  --hl: #ffe9a8;
+  --hl-strong: #ffd0dd;
+  --display: "Plus Jakarta Sans Variable", "Hind", system-ui, sans-serif;
+  --body: "Plus Jakarta Sans Variable", "Hind", "Noto Sans Devanagari", system-ui, sans-serif;
+  --mono-font: "JetBrains Mono", ui-monospace, monospace;
+  --r: 20px;
+  --r-bubble: 22px 22px 22px 8px;
+  --pill: 999px;
+  --hard: rgba(96, 69, 217, 0.18);
+  --texture: none;
+  --signal: linear-gradient(110deg, #6847d4, #9258ee 57%, #51bfd5);
+  --glass-border: rgba(255, 255, 255, 0.95);
+  --glass-shadow: 0 12px 35px rgba(115, 83, 198, 0.09), 0 1px 2px rgba(68, 54, 112, 0.05);
+  --glow: rgba(186, 160, 255, 0.22);
+  --aurora-1: rgba(199, 184, 255, 0.5);
+  --aurora-2: rgba(168, 220, 255, 0.4);
+  --aurora-3: rgba(184, 245, 220, 0.32);
+  --orb-1: #c7b8ff;
+  --orb-2: #b8f5dc;
+  --ribbon: #272241;
+  --eyebrow: #6a5aa6;
+  color-scheme: light;
+}
+[data-theme="aurora-night"] {
+  --paper: #0e0c1a;
+  --sheet: rgba(30, 25, 52, 0.66);
+  --sheet-solid: #1a1530;
+  --ink: #ece8fa;
+  --ink-2: #a39dc6;
+  --rule: rgba(170, 150, 230, 0.2);
+  --violet: #a692ff;
+  --violet-ink: #0e0c1a;
+  --violet-wash: #2b2452;
+  --red: #ff7d98;
+  --red-wash: #3d1828;
+  --marigold: #f3c160;
+  --marigold-wash: #3a2c12;
+  --green: #4fd3a4;
+  --green-wash: #10352a;
+  --hl: #5a4a10;
+  --hl-strong: #6b2238;
+  --display: "Plus Jakarta Sans Variable", "Hind", system-ui, sans-serif;
+  --body: "Plus Jakarta Sans Variable", "Hind", "Noto Sans Devanagari", system-ui, sans-serif;
+  --mono-font: "JetBrains Mono", ui-monospace, monospace;
+  --r: 20px;
+  --r-bubble: 22px 22px 22px 8px;
+  --pill: 999px;
+  --hard: rgba(0, 0, 0, 0.4);
+  --texture: none;
+  --signal: linear-gradient(110deg, #7c5ef0, #a76cf5 57%, #4fcbe0);
+  --glass-border: rgba(170, 150, 230, 0.16);
+  --glass-shadow: 0 14px 40px rgba(0, 0, 0, 0.38), 0 1px 2px rgba(0, 0, 0, 0.3);
+  --glow: rgba(166, 146, 255, 0.16);
+  --aurora-1: rgba(78, 56, 160, 0.42);
+  --aurora-2: rgba(40, 84, 130, 0.38);
+  --aurora-3: rgba(32, 110, 90, 0.22);
+  --orb-1: #4b3796;
+  --orb-2: #1d5e52;
+  --ribbon: #1b1632;
+  --eyebrow: #a99ce0;
+  color-scheme: dark;
+}
+
+/* 1. Ink: inked rubber stamps on an office form */
 [data-theme="ink"] {
   --paper: #eef1f6;
   --sheet: #ffffff;

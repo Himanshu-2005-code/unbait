@@ -29,7 +29,7 @@ export const LOOKUP = {
 
 export const test = base.extend<{ region: string; theme: string }>({
   region: ["IN", { option: true }],
-  theme: ["ink", { option: true }],
+  theme: ["aurora", { option: true }],
   page: async ({ page, region, theme }, provide) => {
     const mock = process.env.HF_MOCK;
     await page.route("https://huggingface.co/**", async (route) => {

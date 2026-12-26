@@ -4,7 +4,7 @@ import { detectRegion } from "../engine/regions";
 
 import { tr, type Lang } from "../i18n";
 export type { Lang };
-export type Theme = "auto" | "ink" | "night" | "print" | "festival" | "neon";
+export type Theme = "auto" | "aurora" | "aurora-night" | "ink" | "night" | "print" | "festival" | "neon";
 export type TextSize = "normal" | "large" | "xl";
 export type Motion = "full" | "reduced" | "off";
 export type LookupPref = "ask" | "always" | "never";

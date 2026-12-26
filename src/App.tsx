@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { IconContext, ShieldCheckered, BookOpenText, Target, Lifebuoy, DotsThreeCircle, Palette } from "@phosphor-icons/react";
+import { IconContext, ShieldCheckered, BookOpenText, Target, Lifebuoy, DotsThreeCircle, Palette, PhoneCall } from "@phosphor-icons/react";
+import { installAurora } from "./lib/aurora";
 import { ThemePicker } from "./components/ThemePicker";
 import { RegionPicker } from "./components/RegionPicker";
 import { Link, useRoute } from "./state/router";
@@ -63,8 +64,8 @@ export default function App() {
   const [picker, setPicker] = useState(false);
   const [regionOpen, setRegionOpen] = useState(false);
   const [systemDark, setSystemDark] = useState(() => matchMedia("(prefers-color-scheme: dark)").matches);
-  const skin = settings.theme === "auto" ? (systemDark ? "night" : "ink") : settings.theme;
-  const dark = skin === "night" || skin === "neon";
+  const skin = settings.theme === "auto" ? (systemDark ? "aurora-night" : "aurora") : settings.theme;
+  const dark = skin === "night" || skin === "neon" || skin === "aurora-night";
   const region = REGIONS[settings.region];
 
   useEffect(() => {
@@ -74,6 +75,7 @@ export default function App() {
     return () => mq.removeEventListener("change", on);
   }, []);
   useEffect(() => setAiEnabled(settings.ai), [settings.ai]);
+  useEffect(() => installAurora(), []);
   useEffect(() => {
     const root = document.documentElement;
     root.dataset.theme = skin;
@@ -88,6 +90,9 @@ export default function App() {
 
   const page = parts[0] ?? "";
   const bare = page === "result" || page === "report";
+  useEffect(() => {
+    document.documentElement.classList.toggle("bare", bare);
+  }, [bare]);
   const nav = [
     { to: "/", id: "", Icon: ShieldCheckered, label: t("Check", "जाँचें") },
     { to: "/library", id: "library", Icon: BookOpenText, label: t("Learn", "सीखें") },
@@ -104,6 +109,11 @@ export default function App() {
       <a className="skip" href="#main">
         {t("Skip to content", "सामग्री पर जाएँ")}
       </a>
+      <div className="aurora-bg" aria-hidden="true">
+        <span className="aurora-orb one" />
+        <span className="aurora-orb two" />
+      </div>
+      {!bare && <div className="ribbon">{t("Free · Runs on your device · No account · Your messages never leave your phone", "मुफ़्त · आपके डिवाइस पर चलता है · कोई खाता नहीं · आपके संदेश फ़ोन से बाहर नहीं जाते")}</div>}
       {!bare && (
         <header className="top">
           <Link to="/" className="brand">
@@ -139,6 +149,7 @@ export default function App() {
             </button>
           </div>
         )}
+        <div key={page} className="page-in">
         {page === "" && <CheckPage onRegion={() => setRegionOpen(true)} />}
         {page === "result" && <ResultPage />}
         {page === "report" && <ReportPage />}
@@ -158,6 +169,7 @@ export default function App() {
             <Link to="/">{t("Go to the checker", "जाँच पर जाएँ")}</Link>
           </div>
         )}
+        </div>
         {!bare && (
           <footer className="foot">
             <Link to="/accuracy">{t("How accurate is it?", "कितना सही है?")}</Link>
@@ -173,13 +185,34 @@ export default function App() {
       </main>
       {!bare && (
         <nav className="tabs" aria-label="Main">
+          <div className="tabs-brand" aria-hidden="true">
+            <Logo size={38} />
+            <span>
+              <strong>Unbait</strong>
+              <small>{t("Check before you bite", "फँसने से पहले जाँचें")}</small>
+            </span>
+          </div>
+          <span className="tabs-label" aria-hidden="true">
+            {t("Workspace", "वर्कस्पेस")}
+          </span>
           {nav.map(({ to, id, Icon, label }) => (
             <Link key={id} to={to} className={page === id ? "on" : ""} aria-current={page === id ? "page" : undefined}>
               <Icon size={26} weight={page === id ? "fill" : "duotone"} aria-hidden="true" />
               {label}
             </Link>
           ))}
+          <div className="tabs-foot">
+            <Link to="/call">{t("Call coach", "कॉल कोच")}</Link>
+            <Link to="/feed">{t("Community feed", "कम्युनिटी फ़ीड")}</Link>
+            <Link to="/extension">{t("Browser extension", "ब्राउज़र एक्सटेंशन")}</Link>
+            <span>{t("8 regions · 5 languages · offline", "8 क्षेत्र · 5 भाषाएँ · ऑफ़लाइन")}</span>
+          </div>
         </nav>
+      )}
+      {!bare && page !== "call" && (
+        <Link to="/call" className="float-pill">
+          <PhoneCall size={18} weight="fill" aria-hidden="true" /> {t("On a call?", "कॉल पर हैं?")}
+        </Link>
       )}
     </IconContext.Provider>
   );

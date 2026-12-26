@@ -2,6 +2,13 @@
 export const fr: Record<string, string> = {
   "Check it before you bite.": "Vérifiez avant de mordre.",
   Skip: "Passer",
+  "Free · Runs on your device · No account · Your messages never leave your phone": "Gratuit · Fonctionne sur votre appareil · Sans compte · Vos messages ne quittent jamais votre téléphone",
+  "Scam checker · 8 regions · On-device AI": "Détecteur d'arnaques · 8 régions · IA sur l'appareil",
+  "Workspace": "Espace de travail",
+  "Check before you bite": "Vérifiez avant de mordre",
+  "8 regions · 5 languages · offline": "8 régions · 5 langues · hors ligne",
+  "On a call?": "En plein appel ?",
+  "Match my device (Aurora by day, Aurora Night after dark)": "Comme mon appareil (Aurora le jour, Aurora Nuit le soir)",
   Check: "Vérifier",
   Learn: "Apprendre",
   Quiz: "Quiz",

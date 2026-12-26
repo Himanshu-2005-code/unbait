@@ -2,6 +2,13 @@
 export const ar: Record<string, string> = {
   "Check it before you bite.": "افحصه قبل أن تقع في الفخ.",
   Skip: "تخطَّ",
+  "Free · Runs on your device · No account · Your messages never leave your phone": "مجاني · يعمل على جهازك · بلا حساب · رسائلك لا تغادر هاتفك أبدًا",
+  "Scam checker · 8 regions · On-device AI": "فاحص الاحتيال · 8 مناطق · ذكاء اصطناعي على الجهاز",
+  "Workspace": "مساحة العمل",
+  "Check before you bite": "افحص قبل أن تقع في الفخ",
+  "8 regions · 5 languages · offline": "8 مناطق · 5 لغات · دون إنترنت",
+  "On a call?": "في مكالمة؟",
+  "Match my device (Aurora by day, Aurora Night after dark)": "حسب جهازي (أورورا نهارًا، أورورا ليلًا)",
   Check: "افحص",
   Learn: "تعلّم",
   Quiz: "اختبار",

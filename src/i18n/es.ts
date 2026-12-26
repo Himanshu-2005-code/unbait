@@ -2,6 +2,13 @@
 export const es: Record<string, string> = {
   "Check it before you bite.": "Revísalo antes de picar.",
   Skip: "Saltar",
+  "Free · Runs on your device · No account · Your messages never leave your phone": "Gratis · Funciona en tu dispositivo · Sin cuenta · Tus mensajes nunca salen de tu teléfono",
+  "Scam checker · 8 regions · On-device AI": "Detector de estafas · 8 regiones · IA en el dispositivo",
+  "Workspace": "Espacio de trabajo",
+  "Check before you bite": "Revisa antes de picar",
+  "8 regions · 5 languages · offline": "8 regiones · 5 idiomas · sin conexión",
+  "On a call?": "¿En una llamada?",
+  "Match my device (Aurora by day, Aurora Night after dark)": "Según mi dispositivo (Aurora de día, Aurora Noche al oscurecer)",
   Check: "Revisar",
   Learn: "Aprender",
   Quiz: "Test",

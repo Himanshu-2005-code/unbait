@@ -1,13 +1,17 @@
 import { tr, type Lang } from "../i18n";
 import { useEffect, useRef, useState } from "react";
 import { Logo } from "./Logo";
+import { Stamp } from "./Stamp";
 
 /*
-  Opening, about 2.9 s: scam bait (fake texts) floats in and breaks apart,
-  a scan line sweeps the screen, the noise gathers into one clean signal
-  line, the Unbait tile lights up, the name rises letter by letter, and the
-  screen opens like curtains. Canvas draws the dots, beam and wave; CSS
-  does the rest. Any key, a tap or "Skip" ends it.
+  Opening, about 3.3 s, in two acts.
+  1. The bait: a scam text dangles on a fishing hook, gets stamped SCAM and
+     the line snaps, so the bait drops away. Other bait texts break apart.
+  2. The signal: a scan line sweeps the screen, the noise gathers into one
+     clean signal line, the Unbait tile lights up, the name rises letter by
+     letter, and the screen opens like curtains.
+  Canvas draws the dots, beam and wave; CSS does the rest. Any key, a tap
+  or "Skip" ends it.
 */
 const BAIT = [
   { en: "Your parcel is on hold", x: 9, y: 22 },
@@ -46,7 +50,9 @@ function useCanvas(ref: React.RefObject<HTMLCanvasElement | null>, on: boolean) 
       g.setTransform(k, 0, 0, k, 0, 0);
     };
     const draw = (now: number) => {
-      const t = (now - t0) / 1000;
+      const t0s = (now - t0) / 1000;
+      // Act two starts once the line has snapped.
+      const t = t0s - 0.55;
       g.clearRect(0, 0, w, h);
       const gather = ease((t - 0.62) / 0.82);
       const vanish = 1 - ease((t - 1.8) / 0.43);
@@ -55,7 +61,7 @@ function useCanvas(ref: React.RefObject<HTMLCanvasElement | null>, on: boolean) 
         const tx = w * (0.13 + (i / Math.max(1, dots.length - 1)) * 0.74);
         const sx = p.x * w + Math.sin(t * 2 + p.d) * 7;
         const sy = p.y * h + Math.cos(t * 1.7 + p.d) * 7;
-        g.globalAlpha = clamp((0.55 + Math.sin(t * 5 + p.d) * 0.2) * vanish);
+        g.globalAlpha = clamp((0.55 + Math.sin(t0s * 5 + p.d) * 0.2) * vanish * clamp(t0s / 0.4));
         g.fillStyle = p.c;
         g.beginPath();
         g.arc(sx + (tx - sx) * gather, sy + (mid - sy) * gather, p.r * (1 - gather * 0.45), 0, 6.283);
@@ -115,7 +121,7 @@ function useCanvas(ref: React.RefObject<HTMLCanvasElement | null>, on: boolean) 
           g.fill();
         }
       }
-      if (t < 2.6) raf = requestAnimationFrame(draw);
+      if (t < 2.7) raf = requestAnimationFrame(draw);
     };
     size();
     addEventListener("resize", size);
@@ -145,7 +151,7 @@ export function Intro({ onDone, lang }: { onDone: () => void; lang: Lang }) {
       setLeaving(true);
       timers.push(window.setTimeout(() => done.current(), quick ? 200 : 760));
     };
-    timers.push(window.setTimeout(() => finish.current(), 2900));
+    timers.push(window.setTimeout(() => finish.current(), 3300));
     const key = () => finish.current(true);
     addEventListener("keydown", key);
     try {
@@ -168,6 +174,23 @@ export function Intro({ onDone, lang }: { onDone: () => void; lang: Lang }) {
       <div className="aintro-curtain left" />
       <div className="aintro-curtain right" />
       <canvas ref={canvas} className="aintro-canvas" aria-hidden="true" />
+      <div className="aintro-rig" aria-hidden="true">
+        <span className="aintro-line" />
+        <span className="aintro-line-cut" />
+        <div className="aintro-catch">
+          <svg className="aintro-hook" width="62" height="86" viewBox="0 0 70 96">
+            <circle cx="22" cy="8" r="6" fill="none" stroke="currentColor" strokeWidth="5" />
+            <path d="M22 14v50a16 16 0 0 0 32 0V50" fill="none" stroke="currentColor" strokeWidth="6.5" strokeLinecap="round" />
+            <path d="M54 50l-8 8" stroke="currentColor" strokeWidth="6.5" strokeLinecap="round" />
+          </svg>
+          <div className="aintro-msg">
+            <span>{lang === "hi" ? "आपका पार्सल रुका है। $1.99 फ़ीस भरें: usps-redeliver.top" : "Your parcel is on hold. Pay the $1.99 fee: usps-redeliver.top"}</span>
+            <div className="aintro-stamp">
+              <Stamp verdict="scam" lang={lang} animate={false} />
+            </div>
+          </div>
+        </div>
+      </div>
       <div className="aintro-bait" aria-hidden="true">
         {bait.map((b, i) => (
           <span key={b.en} style={{ left: `${b.x}%`, top: `${b.y}%`, ["--i" as string]: i }}>

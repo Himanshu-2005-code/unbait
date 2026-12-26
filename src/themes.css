@@ -17,6 +17,20 @@
 
 [data-theme] {
   color: var(--ink);
+  /* Shared structure tokens. Each look may override them; the layout is the same in every look. */
+  --sheet-solid: var(--sheet);
+  --signal: var(--violet);
+  --glass-border: var(--rule);
+  --glass-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  --glow: transparent;
+  --aurora-1: transparent;
+  --aurora-2: transparent;
+  --aurora-3: transparent;
+  --ribbon: var(--ink);
+  --ribbon-ink: var(--paper);
+  --eyebrow: var(--violet);
+  --mono-font: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --signal-ink: var(--violet-ink);
 }
 
 /* 0. Aurora (default): soft lavender light, frosted glass, one violet-to-cyan signal */
@@ -47,6 +61,7 @@
   --hard: rgba(96, 69, 217, 0.18);
   --texture: none;
   --signal: linear-gradient(110deg, #6847d4, #9258ee 57%, #51bfd5);
+  --signal-ink: #fff;
   --glass-border: rgba(255, 255, 255, 0.95);
   --glass-shadow: 0 12px 35px rgba(115, 83, 198, 0.09), 0 1px 2px rgba(68, 54, 112, 0.05);
   --glow: rgba(186, 160, 255, 0.22);
@@ -56,6 +71,7 @@
   --orb-1: #c7b8ff;
   --orb-2: #b8f5dc;
   --ribbon: #272241;
+  --ribbon-ink: #fff;
   --eyebrow: #6a5aa6;
   color-scheme: light;
 }
@@ -86,6 +102,7 @@
   --hard: rgba(0, 0, 0, 0.4);
   --texture: none;
   --signal: linear-gradient(110deg, #7c5ef0, #a76cf5 57%, #4fcbe0);
+  --signal-ink: #fff;
   --glass-border: rgba(170, 150, 230, 0.16);
   --glass-shadow: 0 14px 40px rgba(0, 0, 0, 0.38), 0 1px 2px rgba(0, 0, 0, 0.3);
   --glow: rgba(166, 146, 255, 0.16);
@@ -95,6 +112,7 @@
   --orb-1: #4b3796;
   --orb-2: #1d5e52;
   --ribbon: #1b1632;
+  --ribbon-ink: #ece8fa;
   --eyebrow: #a99ce0;
   color-scheme: dark;
 }

@@ -56,7 +56,7 @@ Police and banks move faster with the facts in one place. One tap makes a **PDF 
 ## Made for everyone
 
 - English and a full Hindi interface; read-aloud with adjustable speed and the local accent.
-- Normal, large and extra-large text; five looks (Ink, Night, Print for highest contrast, Festival, Neon), each passing automated WCAG AA checks.
+- Normal, large and extra-large text; seven looks (Aurora, the default: frosted glass and a violet-to-cyan signal gradient; Aurora Night; Ink; Night; Print for highest contrast; Festival; Neon), each passing automated WCAG AA checks. Aurora adds a cinematic opening, buttons that lean towards the pointer and ripple, panels that glow under the pointer, and scroll reveals, all off when reduced motion is on.
 - Full, calm or no motion; the 3D scene and the opening animation can be turned off.
 - A “Protect a parent” link opens Unbait with big text, in their language and region.
 - Share a red-flag picture to the family group, or a ready-made warning.
@@ -89,7 +89,7 @@ Messages, e-mails, QR images and phone numbers are checked in the browser. Only 
 ## Tests
 
 - **47 unit tests** (Vitest): rules in several languages, link look-alikes and decoys in every region, sender labels, e-mail parsing and spoofing, QR payloads (UPI, EMV, crypto), phone numbers, password strength, region data, the held-out set (≥95%, zero false alarms).
-- **31 browser tests** (Playwright): every check type end to end, the call coach, sharing to the community feed, Spanish/French/Arabic, region switching, the evidence PDF and text, share card, settings, Hindi, family link, phone layout without sideways scrolling, and **axe accessibility checks on 14 screens in all 5 looks**.
+- **31 browser tests** (Playwright): every check type end to end, the call coach, sharing to the community feed, Spanish/French/Arabic, region switching, the evidence PDF and text, share card, settings, Hindi, family link, phone layout without sideways scrolling, and **axe accessibility checks on 14 screens in all 7 looks**.
 
 ## Run it
 
@@ -144,7 +144,7 @@ e2e/            Playwright tests
 Built solo by Himanshu during ForgeHacks (first commit 23 Dec 2026, after the 19 Dec kickoff). Used as-is under their own licences:
 
 - **Models and services:** all-MiniLM-L6-v2 sentence-embedding model (Hugging Face, via Transformers.js); Tesseract.js and its English data; Have I Been Pwned Pwned Passwords API; RDAP (rdap.org), Cloudflare DNS-over-HTTPS; optional Google Safe Browsing; Vercel Blob (community feed storage); the browser's Web Speech API (call coach).
-- **Libraries:** React, Vite, TypeScript, three.js and React Three Fiber, tldts, libphonenumber-js, jsQR, jsPDF, Phosphor Icons, Fontsource fonts (Bricolage Grotesque, Baloo 2, Hind, Martel), vite-plugin-pwa, @vercel/blob, esbuild (extension build), Vitest, Playwright, axe-core, oxlint.
+- **Libraries:** React, Vite, TypeScript, three.js and React Three Fiber, tldts, libphonenumber-js, jsQR, jsPDF, Phosphor Icons, Fontsource fonts (Plus Jakarta Sans, JetBrains Mono, Bricolage Grotesque, Baloo 2, Hind, Martel), vite-plugin-pwa, @vercel/blob, esbuild (extension build), Vitest, Playwright, axe-core, oxlint.
 
 ## Author
 

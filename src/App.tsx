@@ -165,7 +165,7 @@ export default function App() {
             <Link to="/call">{t("Call coach", "कॉल कोच")}</Link>
             <Link to="/extension">{t("Browser extension", "ब्राउज़र एक्सटेंशन")}</Link>
             <Link to="/why">{t("Why Unbait", "Unbait क्यों")}</Link>
-            <a href="https://github.com/Himanshu-2005-code/chaukas" target="_blank" rel="noreferrer">
+            <a href="https://github.com/Himanshu-2005-code/unbait" target="_blank" rel="noreferrer">
               GitHub
             </a>
           </footer>
